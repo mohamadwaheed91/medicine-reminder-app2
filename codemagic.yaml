@@ -1,0 +1,22 @@
+workflows:
+  build_apk:
+    name: Build APK for Android
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      vars:
+        BUILD_DIR: build
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Build release APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients:
+          - mohamad.waheed91@gmail.com
